@@ -37,6 +37,33 @@
                 box-shadow: none;
                 page-break-after: always;
             }
+
+            /* Tabloların sayfa arası bölünmesini önle */
+            table {
+                page-break-inside: avoid !important;
+            }
+
+            tr {
+                page-break-inside: avoid !important;
+                page-break-after: auto !important;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            /* Summary box ve recommendation bölümlerinin bölünmesini önle */
+            .summary-box,
+            .recommendation,
+            .stat-grid,
+            .stat-card {
+                page-break-inside: avoid !important;
+            }
+
+            /* H2 başlıklarının sonraki içerikle birlikte kalmasını sağla */
+            h2 {
+                page-break-after: avoid !important;
+            }
         }
 
         .cover {
@@ -240,7 +267,7 @@
 
 
             <div class="meta">
-                <p><strong>Rapor Tarihi:</strong> 18 January 2026</p>
+                <p><strong>Rapor Tarihi:</strong> 18 Ocak 2026</p>
                 <p><strong>Rapor Dönemi:</strong> 2026 Yılı</p>
                 <p><strong>Analiz Edilen Üniversite:</strong> 157</p>
                 <p><strong>Kapsam:</strong> .edu.tr uzantılı tüm üniversiteler</p>
@@ -376,6 +403,7 @@
                 <td>Alt, Form</td>
             </tr>
         </table>
+
 
         <h2>En Düşük 10 Üniversite</h2>
         <table>
