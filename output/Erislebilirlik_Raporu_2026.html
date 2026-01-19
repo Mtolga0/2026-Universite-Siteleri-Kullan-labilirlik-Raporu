@@ -1,0 +1,3490 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Yılı Erişilebilir Kamu Web Erişilebilirlik Raporu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            padding: 40px 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            page-break-after: always;
+        }
+
+        @media print {
+            .page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+
+        /* Kapak Sayfası */
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 100%;
+        }
+
+        .cover h1 {
+            font-size: 3em;
+            color: #1a5276;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .cover h2 {
+            font-size: 1.8em;
+            color: #2980b9;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .cover .subtitle {
+            font-size: 1.4em;
+            color: #5d6d7e;
+            margin-bottom: 60px;
+        }
+
+        .cover .org {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            margin-top: 60px;
+        }
+
+        .cover .meta {
+            margin-top: 40px;
+            padding: 20px;
+            background: #f4f6f7;
+            border-radius: 10px;
+        }
+
+        .cover .meta p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        /* Başlıklar */
+        h1 {
+            color: #1a5276;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        h2 {
+            color: #2980b9;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+        }
+
+        h3 {
+            color: #5d6d7e;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+        }
+
+        /* Tablolar */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+
+        th {
+            background: #1a5276;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #eef5f9;
+        }
+
+        /* İstatistik Kartları */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .stat-card .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Özet Kutusu */
+        .summary-box {
+            background: #eef5f9;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Öneriler */
+        .recommendation {
+            background: #fef9e7;
+            border-left: 4px solid #f1c40f;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .recommendation h3 {
+            color: #9a7d0a;
+            margin-bottom: 10px;
+        }
+
+        /* Grafikler */
+        .chart-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .chart-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Skor Renkleri */
+        .score-excellent {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .score-good {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .score-medium {
+            color: #f39c12;
+            font-weight: 600;
+        }
+
+        .score-poor {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        /* Liste */
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- KAPAK SAYFASI -->
+    <div class="page">
+        <div class="cover">
+            <img src="logo.jpg" alt="Logo" style="width: 150px; height: auto; margin-bottom: 40px;">
+            <h1>2026 YILI</h1>
+            <h2>ERİŞİLEBİLİR KAMU</h2>
+            <p class="subtitle">Türkiye Kamu Kurumları<br>Web Erişilebilirlik Raporu</p>
+
+            <p class="org">Antigravity AI<br>Otomatik Web Analiz Sistemi</p>
+
+            <div class="meta">
+                <p><strong>Rapor Tarihi:</strong> 18 January 2026</p>
+                <p><strong>Rapor Dönemi:</strong> 2026 Yılı</p>
+                <p><strong>Taranan Site Sayısı:</strong> 218</p>
+                <p><strong>Başarılı Tarama:</strong> 218</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- YÖNETİCİ ÖZETİ -->
+    <div class="page">
+        <h1>YÖNETİCİ ÖZETİ - 2026</h1>
+
+        <p>Bu rapor, 2026 yılında Türkiye'deki kamu kurumlarının resmi web sitelerinin erişilebilirlik standartlarına
+            uygunluğunu değerlendirmek amacıyla hazırlanmıştır. Web Content Accessibility Guidelines (WCAG) 2.1 AA
+            standartları temel alınarak <strong>218</strong> .gov.tr uzantılı web sitesi otomatik tarama ve analiz
+            yöntemiyle incelenmiştir.</p>
+
+        <div class="summary-box">
+            <h2>Temel Bulgular:</h2>
+            <ul>
+                <li><strong>Toplam Taranan Site:</strong> 218</li>
+                <li><strong>Başarılı Tarama:</strong> 218</li>
+                <li><strong>Ortalama Erişilebilirlik Skoru:</strong> 75.14/100</li>
+                <li><strong>Yüksek Skor (80+):</strong> %33.0 (72 site)</li>
+                <li><strong>İyi Skor (60-79):</strong> %57.8 (126 site)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- METODOLOJİ -->
+    <div class="page">
+        <h1>METODOLOJİ - 2026</h1>
+
+        <h2>1. Tarama Alanı ve Örneklem</h2>
+        <p>2026 yılında yapılan bu çalışma kapsamında .gov.tr uzantılı kamu kurum web siteleri taranmıştır. Toplam 218
+            siteye başarıyla erişilmiştir.</p>
+
+        <h2>2. Tarama Yöntemi</h2>
+        <p>Web sitelerinin taranması için paralel çalışan otomatik tarayıcı sistemi kullanılmıştır. 20 eşzamanlı işlemci
+            ile siteler taranarak HTML içerikleri elde edilmiştir. Bu yaklaşım sayesinde tüm sitelerin hızlı ve verimli
+            bir şekilde taranması sağlanmıştır.</p>
+
+        <h2>3. Değerlendirme Kriterleri</h2>
+        <p>Erişilebilirlik değerlendirmesi WCAG 2.1 AA standartları temel alınarak aşağıdaki 7 ana kriter üzerinden
+            yapılmıştır:</p>
+
+        <table>
+            <tr>
+                <th>Kriter</th>
+                <th>Ağırlık</th>
+                <th>Açıklama</th>
+            </tr>
+            <tr>
+                <td>Alt Text (Görsel Açıklamaları)</td>
+                <td>20%</td>
+                <td>Görsellerin ekran okuyucular için metin açıklaması</td>
+            </tr>
+            <tr>
+                <td>Form Labels (Form Etiketleri)</td>
+                <td>20%</td>
+                <td>Form elemanlarının anlamlı etiketlere sahip olması</td>
+            </tr>
+            <tr>
+                <td>Semantic HTML (Anlamsal HTML)</td>
+                <td>15%</td>
+                <td>HTML5 semantik etiketlerinin kullanımı</td>
+            </tr>
+            <tr>
+                <td>Heading Structure (Başlık Hiyerarşisi)</td>
+                <td>15%</td>
+                <td>Doğru ve sıralanmış başlık yapısı</td>
+            </tr>
+            <tr>
+                <td>ARIA Attributes (ARIA Özellikleri)</td>
+                <td>10%</td>
+                <td>Erişilebilirlik için ARIA kullanımı</td>
+            </tr>
+            <tr>
+                <td>Link Text (Link Metinleri)</td>
+                <td>10%</td>
+                <td>Anlamlı ve açıklayıcı link metinleri</td>
+            </tr>
+            <tr>
+                <td>Lang Attribute (Dil Belirteci)</td>
+                <td>10%</td>
+                <td>HTML sayfasının dil bilgisi</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- GENEL ÖZET -->
+    <div class="page">
+        <h1>GENEL ÖZET</h1>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="value">218</div>
+                <div class="label">Toplam Taranan Site</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">75.1</div>
+                <div class="label">Ortalama Skor</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">99.4</div>
+                <div class="label">En Yüksek Skor</div>
+            </div>
+        </div>
+
+        <h2>En Yüksek Skor:</h2>
+        <p><strong>https://selcuk.edu.tr</strong>: <span class="score-excellent">99.44</span></p>
+
+        <h2>En Düşük Skor:</h2>
+        <p><strong>https://eba.gov.tr</strong>: <span class="score-poor">37.50</span></p>
+
+        <h2>Skor Dağılımı:</h2>
+        <ul>
+            <li><strong>Mükemmel (80-100):</strong> 72 site</li>
+            <li><strong>İyi (60-79):</strong> 126 site</li>
+            <li><strong>Orta (40-59):</strong> 19 site</li>
+            <li><strong>Zayıf (0-39):</strong> 1 site</li>
+        </ul>
+    </div>
+
+    <!-- SKOR DAĞILIM GRAFİĞİ -->
+    <div class="page">
+        <h1>Skor Dağılım Grafiği</h1>
+        <div class="chart-container">
+            <img src="C:\Users\musta\.gemini\antigravity\scratch\gov-tr-accessibility-report\output\skor_dagilimi.png"
+                alt="Skor Dağılım Grafiği">
+        </div>
+    </div>
+
+    <!-- EN İYİ VE EN KÖTÜ SİTELER -->
+    <div class="page">
+        <h1>En İyi ve En Kötü Siteler</h1>
+
+        <h2>En İyi 10 Site</h2>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Site</th>
+                <th>Skor</th>
+                <th>Güçlü Yönler</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>selcuk.edu.tr</td>
+                <td class="score-excellent">99.4</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>ticaret.gov.tr</td>
+                <td class="score-excellent">99.1</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>ptt.gov.tr</td>
+                <td class="score-excellent">97.6</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>ibb.gov.tr</td>
+                <td class="score-excellent">97.5</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>trade.gov.tr</td>
+                <td class="score-excellent">97.2</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>tihek.gov.tr</td>
+                <td class="score-excellent">97.1</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>ulakbim.gov.tr</td>
+                <td class="score-excellent">96.9</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>turkiye.gov.tr</td>
+                <td class="score-excellent">96.7</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>adalet.gov.tr</td>
+                <td class="score-excellent">96.3</td>
+                <td>Form, Head</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>konya.bel.tr</td>
+                <td class="score-excellent">96.2</td>
+                <td>Form, HTML</td>
+            </tr>
+        </table>
+
+        <h2>En Düşük 10 Site</h2>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Site</th>
+                <th>Skor</th>
+                <th>Zayıf Yönler</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>eba.gov.tr</td>
+                <td class="score-poor">37.5</td>
+                <td>ARIA, Link</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>egm.gov.tr</td>
+                <td class="score-poor">46.3</td>
+                <td>HTML, Alt</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>tccb.gov.tr</td>
+                <td class="score-poor">46.5</td>
+                <td>ARIA, Lang</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>diyanet.gov.tr</td>
+                <td class="score-poor">50.7</td>
+                <td>Alt, Lang</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>mgm.gov.tr</td>
+                <td class="score-poor">51.2</td>
+                <td>ARIA, Lang</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>ege.edu.tr</td>
+                <td class="score-poor">51.2</td>
+                <td>Form, Lang</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>denizli.bel.tr</td>
+                <td class="score-poor">51.8</td>
+                <td>Alt, Lang</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>hacettepe.edu.tr</td>
+                <td class="score-poor">53.5</td>
+                <td>Alt, Lang</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>rekabet.gov.tr</td>
+                <td class="score-poor">54.9</td>
+                <td>Alt, Lang</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>atauni.edu.tr</td>
+                <td class="score-poor">56.5</td>
+                <td>Alt, Lang</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- KRİTER BAZLI ORTALAMA SKORLAR -->
+    <div class="page">
+        <h1>Kriter Bazlı Ortalama Skorlar</h1>
+        <div class="chart-container">
+            <img src="C:\Users\musta\.gemini\antigravity\scratch\gov-tr-accessibility-report\output\kriter_ortalamalari.png"
+                alt="Kriter Bazlı Ortalama Skorlar">
+        </div>
+
+        <table>
+            <tr>
+                <th>Kriter</th>
+                <th>Ortalama Skor</th>
+                <th>Durum</th>
+            </tr>
+
+            <tr>
+                <td>Görsel Açıklamaları (Alt Text)</td>
+                <td>71.4</td>
+                <td class="score-good">
+                    İyi
+                </td>
+            </tr>
+            <tr>
+                <td>Form Etiketleri</td>
+                <td>93.9</td>
+                <td class="score-excellent">
+                    Mükemmel
+                </td>
+            </tr>
+            <tr>
+                <td>Semantik HTML</td>
+                <td>51.6</td>
+                <td class="score-medium">
+                    Orta
+                </td>
+            </tr>
+            <tr>
+                <td>Başlık Hiyerarşisi</td>
+                <td>68.4</td>
+                <td class="score-good">
+                    İyi
+                </td>
+            </tr>
+            <tr>
+                <td>ARIA Özellikleri</td>
+                <td>83.7</td>
+                <td class="score-excellent">
+                    Mükemmel
+                </td>
+            </tr>
+            <tr>
+                <td>Link Metinleri</td>
+                <td>87.1</td>
+                <td class="score-excellent">
+                    Mükemmel
+                </td>
+            </tr>
+            <tr>
+                <td>Dil Belirteci</td>
+                <td>70.0</td>
+                <td class="score-good">
+                    İyi
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- BULGULAR VE DEĞERLENDİRME -->
+    <div class="page">
+        <h1>BULGULAR VE DEĞERLENDİRME</h1>
+
+        <h2>1. Genel Durum</h2>
+        <p>Kamu kurumlarının web sitelerinin ortalama erişilebilirlik skoru <strong>75.14/100</strong> olarak
+            ölçülmüştür. Bu skor, genel durumun iyi seviyede olduğunu göstermektedir. Toplam 72 site mükemmel, 126 site
+            iyi kategorisinde yer almaktadır.</p>
+
+        <h2>2. En Başarılı Örnekler</h2>
+        <p>En yüksek erişilebilirlik skoruna sahip siteler aşağıdaki gibidir:</p>
+        <ol>
+            <li><strong>selcuk.edu.tr</strong> - 99.44/100</li>
+            <li><strong>ticaret.gov.tr</strong> - 99.08/100</li>
+            <li><strong>ptt.gov.tr</strong> - 97.64/100</li>
+            <li><strong>ibb.gov.tr</strong> - 97.50/100</li>
+            <li><strong>trade.gov.tr</strong> - 97.18/100</li>
+        </ol>
+
+        <h2>3. Kritik Bulgular</h2>
+        <p>Analiz sonuçlarına göre <strong>1</strong> sitenin erişilebilirlik skoru 40'ın altında kalarak kritik
+            seviyede yetersiz bulunmuştur. Bu sitelerin acilen iyileştirilmesi gerekmektedir.</p>
+    </div>
+
+    <!-- ÖNERİLER -->
+    <div class="page">
+        <h1>ÖNERİLER</h1>
+
+        <div class="recommendation">
+            <h3>1. Görsel Açıklamaları (Alt Text)</h3>
+            <p>Tüm görsellere anlamlı alt text özellikleri eklenmelidir. Bu, görme engelli kullanıcılar için kritik
+                öneme sahiptir. Dekoratif görseller için boş alt="" kullanılabilir.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>2. Form Erişilebilirliği</h3>
+            <p>Tüm form elemanları (input, select, textarea) için açık ve anlamlı label etiketleri tanımlanmalıdır.
+                Label-input ilişkisi for/id özellikleri ile kurulmalıdır.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>3. Semantik HTML Kullanımı</h3>
+            <p>Sayfa yapısının doğru şekilde ifade edilmesi için &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;,
+                &lt;footer&gt;, &lt;article&gt; gibi HTML5 semantik etiketleri kullanılmalıdır.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>4. Başlık Hiyerarşisi</h3>
+            <p>Sayfada tek bir &lt;h1&gt; etiketi bulunmalı ve başlık hiyerarşisi (h1-h6) doğru sırada kullanılmalıdır.
+                Başlık seviyeleri atlanmamalıdır.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>5. ARIA Özellikleri</h3>
+            <p>Karmaşık UI bileşenleri için uygun ARIA özellikleri (role, aria-label, aria-describedby vb.)
+                kullanılmalıdır.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>6. Link Metinleri</h3>
+            <p>"Tıklayın", "Buraya tıklayın" gibi belirsiz ifadeler yerine bağlamsal ve açıklayıcı link metinleri
+                kullanılmalıdır.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>7. Dil Belirteci</h3>
+            <p>&lt;html&gt; etiketine lang="tr" özelliği eklenerek sayfa dilinin ekran okuyuculara doğru şekilde
+                iletilmesi sağlanmalıdır.</p>
+        </div>
+    </div>
+
+    <!-- SONUÇ -->
+    <div class="page">
+        <h1>SONUÇ - 2026 YILI DEĞERLENDİRMESİ</h1>
+
+        <p>2026 yılında gerçekleştirilen bu çalışma, Türkiye'deki kamu kurumlarının web sitelerinin erişilebilirlik
+            durumunu kapsamlı bir şekilde ortaya koymaktadır. Elde edilen bulgular, genel olarak iyi seviyede bir
+            erişilebilirlik performansı olduğunu göstermektedir.</p>
+
+        <p>Toplam 218 sitenin analizi sonucunda, sitelerin <strong>%33.0</strong>'inin mükemmel,
+            <strong>%57.8</strong>'inin iyi seviyede erişilebilirlik skoruna sahip olduğu görülmüştür. Ancak, düşük
+            skorlu sitelerin varlığı, bu alanda daha fazla çalışma yapılması gerektiğini göstermektedir.</p>
+
+        <p>Web erişilebilirliği, dijital kapsayıcılık ve eşit erişim hakkı açısından kritik öneme sahiptir. Kamu
+            kurumları, tüm vatandaşların hizmetlere eşit şekilde erişmesini sağlamak amacıyla web sitelerinin
+            erişilebilirliğini sürekli iyileştirmelidir.</p>
+
+        <div class="summary-box">
+            <p>Bu rapor, Antigravity AI Otomatik Web Analiz Sistemi tarafından 2026 yılında hazırlanmıştır. Her yıl
+                düzenli olarak güncellenen bu rapor, Türkiye kamu kurumlarının web erişilebilirliği alanındaki
+                gelişimini izlemeyi amaçlamaktadır.</p>
+        </div>
+    </div>
+
+    <!-- KRİTER BAZINDA DETAYLI ANALİZ -->
+    <div class="page">
+        <h1>KRİTER BAZINDA DETAYLI ANALİZ</h1>
+
+
+        <h2>Görsel Açıklamaları (Alt Text)</h2>
+        <p>Görsellerin ekran okuyucular için metin açıklaması erişilebilirlik için kritik öneme sahiptir.</p>
+        <p><strong>Ortalama Skor:</strong> 71.42</p>
+        <p><strong>Durum:</strong> <span class="score-good">İyi</span></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h2>Form Etiketleri</h2>
+        <p>Form elemanlarının doğru etiketlenmesi kullanıcıların formu anlaması ve doldurması için gereklidir.</p>
+        <p><strong>Ortalama Skor:</strong> 93.91</p>
+        <p><strong>Durum:</strong> <span class="score-excellent">Mükemmel</span></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h2>Semantik HTML</h2>
+        <p>HTML5 semantik etiketleri sayfa yapısının doğru anlaşılmasını sağlar.</p>
+        <p><strong>Ortalama Skor:</strong> 51.56</p>
+        <p><strong>Durum:</strong> <span class="score-medium">Orta</span></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h2>Başlık Hiyerarşisi</h2>
+        <p>Doğru başlık yapısı ekran okuyucu kullanıcılarının sayfada gezinmesini kolaylaştırır.</p>
+        <p><strong>Ortalama Skor:</strong> 68.42</p>
+        <p><strong>Durum:</strong> <span class="score-good">İyi</span></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h2>ARIA Özellikleri</h2>
+        <p>ARIA özellikleri karmaşık UI bileşenlerinin erişilebilir olmasını sağlar.</p>
+        <p><strong>Ortalama Skor:</strong> 83.72</p>
+        <p><strong>Durum:</strong> <span class="score-excellent">Mükemmel</span></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h2>Link Metinleri</h2>
+        <p>Anlamlı link metinleri kullanıcıların bağlantının nereye gittiğini anlamasını sağlar.</p>
+        <p><strong>Ortalama Skor:</strong> 87.11</p>
+        <p><strong>Durum:</strong> <span class="score-excellent">Mükemmel</span></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+        <h2>Dil Belirteci</h2>
+        <p>Sayfa dilinin belirtilmesi ekran okuyucuların doğru telaffuz yapmasını sağlar.</p>
+        <p><strong>Ortalama Skor:</strong> 69.95</p>
+        <p><strong>Durum:</strong> <span class="score-good">İyi</span></p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+    </div>
+
+    <!-- İYİ UYGULAMA ÖRNEKLERİ -->
+    <div class="page">
+        <h1>İYİ UYGULAMA ÖRNEKLERİ</h1>
+        <p>Aşağıdaki siteler en yüksek erişilebilirlik skorlarına sahiptir ve diğer kamu kurumları için örnek teşkil
+            edebilir:</p>
+
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Site</th>
+                <th>Skor</th>
+                <th>Güçlü Yönler</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>selcuk.edu.tr</td>
+                <td class="score-excellent">99.4</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>ticaret.gov.tr</td>
+                <td class="score-excellent">99.1</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>ptt.gov.tr</td>
+                <td class="score-excellent">97.6</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>ibb.gov.tr</td>
+                <td class="score-excellent">97.5</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>trade.gov.tr</td>
+                <td class="score-excellent">97.2</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>tihek.gov.tr</td>
+                <td class="score-excellent">97.1</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>ulakbim.gov.tr</td>
+                <td class="score-excellent">96.9</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>turkiye.gov.tr</td>
+                <td class="score-excellent">96.7</td>
+                <td>Alt, Form</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>adalet.gov.tr</td>
+                <td class="score-excellent">96.3</td>
+                <td>Form, Head</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>konya.bel.tr</td>
+                <td class="score-excellent">96.2</td>
+                <td>Form, HTML</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- İYİLEŞTİRME GEREKTİREN ALANLAR -->
+    <div class="page">
+        <h1>İYİLEŞTİRME GEREKTİREN ALANLAR</h1>
+        <p>Düşük skorlu sitelerin ortak sorunları ve iyileştirme önerileri:</p>
+
+        <h2>En Yaygın Sorunlar:</h2>
+
+
+        <div class="recommendation">
+            <h3>• Semantik HTML Eksikliği</h3>
+            <p>Ortalama Skor: 51.6/100 - İyileştirme önerilir.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>• Başlık Hiyerarşisi Eksikliği</h3>
+            <p>Ortalama Skor: 68.4/100 - İyileştirme önerilir.</p>
+        </div>
+
+        <div class="recommendation">
+            <h3>• Dil Belirteci Eksikliği</h3>
+            <p>Ortalama Skor: 70.0/100 - İyileştirme önerilir.</p>
+        </div>
+
+    </div>
+
+    <!-- TÜM SİTELERİN SKOR TABLOSU -->
+    <div class="page">
+        <h1>KAPSAMLI SKOR LİSTESİ</h1>
+        <p>(Tüm 218 Site - Skor Sırasına Göre)</p>
+
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Site</th>
+                <th>Skor</th>
+                <th>Alt</th>
+                <th>Form</th>
+                <th>HTML</th>
+                <th>Head</th>
+                <th>ARIA</th>
+                <th>Link</th>
+                <th>Lang</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td style="font-size: 0.85em;">selcuk.edu.tr</td>
+                <td class="score-excellent">99.4</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>94</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td style="font-size: 0.85em;">ticaret.gov.tr</td>
+                <td class="score-excellent">99.1</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>91</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td style="font-size: 0.85em;">ptt.gov.tr</td>
+                <td class="score-excellent">97.6</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+                <td>99</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td style="font-size: 0.85em;">ibb.gov.tr</td>
+                <td class="score-excellent">97.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>75</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td style="font-size: 0.85em;">trade.gov.tr</td>
+                <td class="score-excellent">97.2</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+                <td>94</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td style="font-size: 0.85em;">tihek.gov.tr</td>
+                <td class="score-excellent">97.1</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+                <td>93</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td style="font-size: 0.85em;">ulakbim.gov.tr</td>
+                <td class="score-excellent">96.9</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+                <td>92</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td style="font-size: 0.85em;">turkiye.gov.tr</td>
+                <td class="score-excellent">96.7</td>
+                <td>100</td>
+                <td>100</td>
+                <td>80</td>
+                <td>100</td>
+                <td>100</td>
+                <td>97</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td style="font-size: 0.85em;">adalet.gov.tr</td>
+                <td class="score-excellent">96.3</td>
+                <td>96</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+                <td>100</td>
+                <td>93</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td style="font-size: 0.85em;">konya.bel.tr</td>
+                <td class="score-excellent">96.2</td>
+                <td>99</td>
+                <td>100</td>
+                <td>100</td>
+                <td>90</td>
+                <td>100</td>
+                <td>79</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td style="font-size: 0.85em;">rtuk.gov.tr</td>
+                <td class="score-excellent">96.0</td>
+                <td>95</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+                <td>93</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td style="font-size: 0.85em;">malatya.bel.tr</td>
+                <td class="score-excellent">95.8</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>58</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td style="font-size: 0.85em;">marmara.edu.tr</td>
+                <td class="score-excellent">95.8</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+                <td>100</td>
+                <td>81</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td style="font-size: 0.85em;">meski.gov.tr</td>
+                <td class="score-excellent">95.8</td>
+                <td>96</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>75</td>
+                <td>90</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td style="font-size: 0.85em;">tcmb.gov.tr</td>
+                <td class="score-excellent">94.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>75</td>
+                <td>92</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>16</td>
+                <td style="font-size: 0.85em;">teias.gov.tr</td>
+                <td class="score-excellent">94.1</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>75</td>
+                <td>66</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>17</td>
+                <td style="font-size: 0.85em;">tkgm.gov.tr</td>
+                <td class="score-excellent">93.8</td>
+                <td>98</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>75</td>
+                <td>68</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td style="font-size: 0.85em;">ktu.edu.tr</td>
+                <td class="score-excellent">93.5</td>
+                <td>97</td>
+                <td>100</td>
+                <td>75</td>
+                <td>90</td>
+                <td>100</td>
+                <td>94</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>19</td>
+                <td style="font-size: 0.85em;">iski.gov.tr</td>
+                <td class="score-excellent">93.2</td>
+                <td>100</td>
+                <td>100</td>
+                <td>55</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>20</td>
+                <td style="font-size: 0.85em;">sdu.edu.tr</td>
+                <td class="score-excellent">92.7</td>
+                <td>71</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>84</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>21</td>
+                <td style="font-size: 0.85em;">bilgem.tubitak.gov.tr</td>
+                <td class="score-excellent">92.6</td>
+                <td>100</td>
+                <td>100</td>
+                <td>80</td>
+                <td>85</td>
+                <td>100</td>
+                <td>79</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>22</td>
+                <td style="font-size: 0.85em;">omu.edu.tr</td>
+                <td class="score-excellent">92.6</td>
+                <td>99</td>
+                <td>100</td>
+                <td>80</td>
+                <td>85</td>
+                <td>100</td>
+                <td>79</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>23</td>
+                <td style="font-size: 0.85em;">anayasa.gov.tr</td>
+                <td class="score-excellent">92.2</td>
+                <td>88</td>
+                <td>100</td>
+                <td>100</td>
+                <td>70</td>
+                <td>100</td>
+                <td>91</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>24</td>
+                <td style="font-size: 0.85em;">shgm.saglik.gov.tr</td>
+                <td class="score-excellent">91.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>80</td>
+                <td>85</td>
+                <td>75</td>
+                <td>93</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>25</td>
+                <td style="font-size: 0.85em;">uludag.edu.tr</td>
+                <td class="score-excellent">91.3</td>
+                <td>96</td>
+                <td>100</td>
+                <td>100</td>
+                <td>70</td>
+                <td>75</td>
+                <td>90</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>26</td>
+                <td style="font-size: 0.85em;">khgm.saglik.gov.tr</td>
+                <td class="score-excellent">91.1</td>
+                <td>88</td>
+                <td>100</td>
+                <td>80</td>
+                <td>85</td>
+                <td>100</td>
+                <td>89</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>27</td>
+                <td style="font-size: 0.85em;">hsgm.saglik.gov.tr</td>
+                <td class="score-excellent">91.0</td>
+                <td>100</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>28</td>
+                <td style="font-size: 0.85em;">kocaeli.bel.tr</td>
+                <td class="score-excellent">90.8</td>
+                <td>100</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>100</td>
+                <td>83</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>29</td>
+                <td style="font-size: 0.85em;">kvkk.gov.tr</td>
+                <td class="score-excellent">90.8</td>
+                <td>100</td>
+                <td>100</td>
+                <td>55</td>
+                <td>90</td>
+                <td>100</td>
+                <td>90</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>30</td>
+                <td style="font-size: 0.85em;">tdk.gov.tr</td>
+                <td class="score-excellent">90.7</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>70</td>
+                <td>100</td>
+                <td>75</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>31</td>
+                <td style="font-size: 0.85em;">tubitak.gov.tr</td>
+                <td class="score-excellent">90.6</td>
+                <td>100</td>
+                <td>100</td>
+                <td>75</td>
+                <td>70</td>
+                <td>100</td>
+                <td>88</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>32</td>
+                <td style="font-size: 0.85em;">tarimorman.gov.tr</td>
+                <td class="score-excellent">90.6</td>
+                <td>98</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>100</td>
+                <td>85</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>33</td>
+                <td style="font-size: 0.85em;">btk.gov.tr</td>
+                <td class="score-excellent">90.6</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>70</td>
+                <td>75</td>
+                <td>98</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>34</td>
+                <td style="font-size: 0.85em;">gazi.edu.tr</td>
+                <td class="score-excellent">90.4</td>
+                <td>79</td>
+                <td>100</td>
+                <td>75</td>
+                <td>90</td>
+                <td>100</td>
+                <td>99</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>35</td>
+                <td style="font-size: 0.85em;">bursa.bel.tr</td>
+                <td class="score-excellent">89.8</td>
+                <td>93</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>100</td>
+                <td>87</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>36</td>
+                <td style="font-size: 0.85em;">uab.gov.tr</td>
+                <td class="score-excellent">89.7</td>
+                <td>100</td>
+                <td>100</td>
+                <td>85</td>
+                <td>70</td>
+                <td>75</td>
+                <td>89</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>37</td>
+                <td style="font-size: 0.85em;">ordu.bel.tr</td>
+                <td class="score-excellent">89.6</td>
+                <td>99</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>100</td>
+                <td>92</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>38</td>
+                <td style="font-size: 0.85em;">buski.gov.tr</td>
+                <td class="score-excellent">89.4</td>
+                <td>77</td>
+                <td>100</td>
+                <td>100</td>
+                <td>90</td>
+                <td>75</td>
+                <td>81</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>39</td>
+                <td style="font-size: 0.85em;">boun.edu.tr</td>
+                <td class="score-excellent">89.4</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>50</td>
+                <td>75</td>
+                <td>94</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>40</td>
+                <td style="font-size: 0.85em;">euas.gov.tr</td>
+                <td class="score-excellent">89.2</td>
+                <td>100</td>
+                <td>100</td>
+                <td>100</td>
+                <td>60</td>
+                <td>75</td>
+                <td>77</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>41</td>
+                <td style="font-size: 0.85em;">tse.gov.tr</td>
+                <td class="score-excellent">89.1</td>
+                <td>100</td>
+                <td>90</td>
+                <td>85</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>42</td>
+                <td style="font-size: 0.85em;">sbb.gov.tr</td>
+                <td class="score-excellent">89.0</td>
+                <td>91</td>
+                <td>100</td>
+                <td>85</td>
+                <td>70</td>
+                <td>100</td>
+                <td>75</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>43</td>
+                <td style="font-size: 0.85em;">kayseri.bel.tr</td>
+                <td class="score-excellent">88.8</td>
+                <td>96</td>
+                <td>100</td>
+                <td>100</td>
+                <td>70</td>
+                <td>50</td>
+                <td>92</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>44</td>
+                <td style="font-size: 0.85em;">saglik.gov.tr</td>
+                <td class="score-excellent">88.4</td>
+                <td>100</td>
+                <td>100</td>
+                <td>55</td>
+                <td>85</td>
+                <td>75</td>
+                <td>99</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>45</td>
+                <td style="font-size: 0.85em;">dosyasb.saglik.gov.tr</td>
+                <td class="score-excellent">88.4</td>
+                <td>100</td>
+                <td>100</td>
+                <td>55</td>
+                <td>85</td>
+                <td>75</td>
+                <td>99</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>46</td>
+                <td style="font-size: 0.85em;">izsu.gov.tr</td>
+                <td class="score-excellent">88.1</td>
+                <td>87</td>
+                <td>100</td>
+                <td>75</td>
+                <td>70</td>
+                <td>100</td>
+                <td>89</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>47</td>
+                <td style="font-size: 0.85em;">sanliurfa.bel.tr</td>
+                <td class="score-excellent">87.5</td>
+                <td>94</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>75</td>
+                <td>88</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>48</td>
+                <td style="font-size: 0.85em;">deu.edu.tr</td>
+                <td class="score-excellent">87.5</td>
+                <td>95</td>
+                <td>100</td>
+                <td>80</td>
+                <td>60</td>
+                <td>100</td>
+                <td>75</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>49</td>
+                <td style="font-size: 0.85em;">kgm.gov.tr</td>
+                <td class="score-excellent">87.2</td>
+                <td>95</td>
+                <td>100</td>
+                <td>80</td>
+                <td>90</td>
+                <td>50</td>
+                <td>78</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>50</td>
+                <td style="font-size: 0.85em;">yok.gov.tr</td>
+                <td class="score-excellent">87.0</td>
+                <td>100</td>
+                <td>100</td>
+                <td>60</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>51</td>
+                <td style="font-size: 0.85em;">botas.gov.tr</td>
+                <td class="score-excellent">86.4</td>
+                <td>95</td>
+                <td>100</td>
+                <td>75</td>
+                <td>70</td>
+                <td>75</td>
+                <td>82</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>52</td>
+                <td style="font-size: 0.85em;">osym.gov.tr</td>
+                <td class="score-excellent">85.9</td>
+                <td>100</td>
+                <td>64</td>
+                <td>100</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>53</td>
+                <td style="font-size: 0.85em;">csb.gov.tr</td>
+                <td class="score-excellent">85.8</td>
+                <td>100</td>
+                <td>100</td>
+                <td>55</td>
+                <td>85</td>
+                <td>75</td>
+                <td>73</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>54</td>
+                <td style="font-size: 0.85em;">mugla.bel.tr</td>
+                <td class="score-excellent">85.8</td>
+                <td>89</td>
+                <td>100</td>
+                <td>80</td>
+                <td>60</td>
+                <td>75</td>
+                <td>95</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>55</td>
+                <td style="font-size: 0.85em;">ogu.edu.tr</td>
+                <td class="score-excellent">85.7</td>
+                <td>100</td>
+                <td>100</td>
+                <td>25</td>
+                <td>100</td>
+                <td>75</td>
+                <td>94</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>56</td>
+                <td style="font-size: 0.85em;">ankara.bel.tr</td>
+                <td class="score-excellent">85.6</td>
+                <td>88</td>
+                <td>100</td>
+                <td>100</td>
+                <td>65</td>
+                <td>50</td>
+                <td>83</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>57</td>
+                <td style="font-size: 0.85em;">resmigazete.gov.tr</td>
+                <td class="score-excellent">85.5</td>
+                <td>83</td>
+                <td>92</td>
+                <td>75</td>
+                <td>70</td>
+                <td>100</td>
+                <td>86</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>58</td>
+                <td style="font-size: 0.85em;">sgk.gov.tr</td>
+                <td class="score-excellent">85.4</td>
+                <td>80</td>
+                <td>100</td>
+                <td>80</td>
+                <td>100</td>
+                <td>50</td>
+                <td>73</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>59</td>
+                <td style="font-size: 0.85em;">titck.gov.tr</td>
+                <td class="score-excellent">85.2</td>
+                <td>100</td>
+                <td>100</td>
+                <td>50</td>
+                <td>75</td>
+                <td>75</td>
+                <td>90</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>60</td>
+                <td style="font-size: 0.85em;">tbb.gov.tr</td>
+                <td class="score-excellent">85.0</td>
+                <td>65</td>
+                <td>100</td>
+                <td>100</td>
+                <td>60</td>
+                <td>100</td>
+                <td>81</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>61</td>
+                <td style="font-size: 0.85em;">van.bel.tr</td>
+                <td class="score-excellent">83.6</td>
+                <td>100</td>
+                <td>100</td>
+                <td>75</td>
+                <td>85</td>
+                <td>0</td>
+                <td>96</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>62</td>
+                <td style="font-size: 0.85em;">bik.gov.tr</td>
+                <td class="score-excellent">83.5</td>
+                <td>93</td>
+                <td>100</td>
+                <td>35</td>
+                <td>70</td>
+                <td>100</td>
+                <td>92</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>63</td>
+                <td style="font-size: 0.85em;">samsun.bel.tr</td>
+                <td class="score-excellent">83.3</td>
+                <td>43</td>
+                <td>100</td>
+                <td>100</td>
+                <td>70</td>
+                <td>100</td>
+                <td>92</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>64</td>
+                <td style="font-size: 0.85em;">tekirdag.bel.tr</td>
+                <td class="score-excellent">83.3</td>
+                <td>44</td>
+                <td>100</td>
+                <td>80</td>
+                <td>90</td>
+                <td>100</td>
+                <td>89</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>65</td>
+                <td style="font-size: 0.85em;">gantep.edu.tr</td>
+                <td class="score-excellent">83.1</td>
+                <td>100</td>
+                <td>100</td>
+                <td>25</td>
+                <td>85</td>
+                <td>75</td>
+                <td>91</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>66</td>
+                <td style="font-size: 0.85em;">balikesir.edu.tr</td>
+                <td class="score-excellent">82.5</td>
+                <td>100</td>
+                <td>67</td>
+                <td>75</td>
+                <td>100</td>
+                <td>75</td>
+                <td>55</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>67</td>
+                <td style="font-size: 0.85em;">mersin.edu.tr</td>
+                <td class="score-excellent">82.0</td>
+                <td>82</td>
+                <td>100</td>
+                <td>100</td>
+                <td>60</td>
+                <td>75</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>68</td>
+                <td style="font-size: 0.85em;">meb.gov.tr</td>
+                <td class="score-excellent">81.0</td>
+                <td>63</td>
+                <td>100</td>
+                <td>80</td>
+                <td>90</td>
+                <td>75</td>
+                <td>54</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>69</td>
+                <td style="font-size: 0.85em;">tedas.gov.tr</td>
+                <td class="score-excellent">80.8</td>
+                <td>100</td>
+                <td>100</td>
+                <td>80</td>
+                <td>85</td>
+                <td>75</td>
+                <td>85</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>70</td>
+                <td style="font-size: 0.85em;">cu.edu.tr</td>
+                <td class="score-excellent">80.8</td>
+                <td>100</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>0</td>
+                <td>83</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>71</td>
+                <td style="font-size: 0.85em;">comu.edu.tr</td>
+                <td class="score-excellent">80.6</td>
+                <td>98</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>82</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>72</td>
+                <td style="font-size: 0.85em;">kosgeb.gov.tr</td>
+                <td class="score-excellent">80.3</td>
+                <td>84</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>50</td>
+                <td>59</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>73</td>
+                <td style="font-size: 0.85em;">hatay.bel.tr</td>
+                <td class="score-good">79.7</td>
+                <td>99</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>0</td>
+                <td>75</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>74</td>
+                <td style="font-size: 0.85em;">trakya.edu.tr</td>
+                <td class="score-good">79.4</td>
+                <td>60</td>
+                <td>100</td>
+                <td>85</td>
+                <td>60</td>
+                <td>75</td>
+                <td>83</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>75</td>
+                <td style="font-size: 0.85em;">tuba.gov.tr</td>
+                <td class="score-good">78.8</td>
+                <td>100</td>
+                <td>50</td>
+                <td>75</td>
+                <td>75</td>
+                <td>75</td>
+                <td>88</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>76</td>
+                <td style="font-size: 0.85em;">pau.edu.tr</td>
+                <td class="score-good">78.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>100</td>
+                <td>75</td>
+                <td>100</td>
+                <td>96</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>77</td>
+                <td style="font-size: 0.85em;">gaziantep.bel.tr</td>
+                <td class="score-good">78.3</td>
+                <td>57</td>
+                <td>54</td>
+                <td>90</td>
+                <td>90</td>
+                <td>100</td>
+                <td>91</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>78</td>
+                <td style="font-size: 0.85em;">shgm.gov.tr</td>
+                <td class="score-good">78.3</td>
+                <td>100</td>
+                <td>100</td>
+                <td>25</td>
+                <td>70</td>
+                <td>50</td>
+                <td>91</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>79</td>
+                <td style="font-size: 0.85em;">yildiz.edu.tr</td>
+                <td class="score-good">77.4</td>
+                <td>98</td>
+                <td>14</td>
+                <td>100</td>
+                <td>70</td>
+                <td>100</td>
+                <td>93</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>80</td>
+                <td style="font-size: 0.85em;">itu.edu.tr</td>
+                <td class="score-good">76.3</td>
+                <td>54</td>
+                <td>100</td>
+                <td>50</td>
+                <td>70</td>
+                <td>100</td>
+                <td>76</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>81</td>
+                <td style="font-size: 0.85em;">icisleri.gov.tr</td>
+                <td class="score-good">76.2</td>
+                <td>88</td>
+                <td>100</td>
+                <td>25</td>
+                <td>70</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>82</td>
+                <td style="font-size: 0.85em;">dhmi.gov.tr</td>
+                <td class="score-good">76.0</td>
+                <td>94</td>
+                <td>33</td>
+                <td>100</td>
+                <td>60</td>
+                <td>100</td>
+                <td>66</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>83</td>
+                <td style="font-size: 0.85em;">trabzon.bel.tr</td>
+                <td class="score-good">75.7</td>
+                <td>11</td>
+                <td>100</td>
+                <td>80</td>
+                <td>85</td>
+                <td>100</td>
+                <td>87</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>84</td>
+                <td style="font-size: 0.85em;">tuik.gov.tr</td>
+                <td class="score-good">75.3</td>
+                <td>25</td>
+                <td>100</td>
+                <td>75</td>
+                <td>70</td>
+                <td>100</td>
+                <td>86</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>85</td>
+                <td style="font-size: 0.85em;">sakarya.edu.tr</td>
+                <td class="score-good">75.1</td>
+                <td>71</td>
+                <td>100</td>
+                <td>80</td>
+                <td>75</td>
+                <td>0</td>
+                <td>76</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>86</td>
+                <td style="font-size: 0.85em;">yargitay.gov.tr</td>
+                <td class="score-good">75.1</td>
+                <td>35</td>
+                <td>100</td>
+                <td>75</td>
+                <td>70</td>
+                <td>75</td>
+                <td>89</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>87</td>
+                <td style="font-size: 0.85em;">metu.edu.tr</td>
+                <td class="score-good">74.3</td>
+                <td>57</td>
+                <td>100</td>
+                <td>100</td>
+                <td>60</td>
+                <td>100</td>
+                <td>89</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>88</td>
+                <td style="font-size: 0.85em;">balikesir.bel.tr</td>
+                <td class="score-good">74.2</td>
+                <td>67</td>
+                <td>100</td>
+                <td>100</td>
+                <td>70</td>
+                <td>75</td>
+                <td>78</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>89</td>
+                <td style="font-size: 0.85em;">izmir.bel.tr</td>
+                <td class="score-good">73.5</td>
+                <td>98</td>
+                <td>25</td>
+                <td>55</td>
+                <td>75</td>
+                <td>100</td>
+                <td>93</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>90</td>
+                <td style="font-size: 0.85em;">eskisehir.bel.tr</td>
+                <td class="score-good">73.3</td>
+                <td>19</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>100</td>
+                <td>70</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>91</td>
+                <td style="font-size: 0.85em;">sayistay.gov.tr</td>
+                <td class="score-good">73.1</td>
+                <td>93</td>
+                <td>100</td>
+                <td>80</td>
+                <td>60</td>
+                <td>50</td>
+                <td>85</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>92</td>
+                <td style="font-size: 0.85em;">gib.gov.tr</td>
+                <td class="score-good">72.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>50</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>93</td>
+                <td style="font-size: 0.85em;">istanbul.gov.tr</td>
+                <td class="score-good">71.3</td>
+                <td>72</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>94</td>
+                <td style="font-size: 0.85em;">anadolu.edu.tr</td>
+                <td class="score-good">71.2</td>
+                <td>61</td>
+                <td>100</td>
+                <td>80</td>
+                <td>50</td>
+                <td>0</td>
+                <td>95</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>95</td>
+                <td style="font-size: 0.85em;">mardin.bel.tr</td>
+                <td class="score-good">70.8</td>
+                <td>67</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>97</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>96</td>
+                <td style="font-size: 0.85em;">akdeniz.edu.tr</td>
+                <td class="score-good">70.7</td>
+                <td>16</td>
+                <td>100</td>
+                <td>75</td>
+                <td>70</td>
+                <td>75</td>
+                <td>83</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>97</td>
+                <td style="font-size: 0.85em;">erzurum.bel.tr</td>
+                <td class="score-good">70.5</td>
+                <td>67</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>98</td>
+                <td style="font-size: 0.85em;">nvi.gov.tr</td>
+                <td class="score-good">70.4</td>
+                <td>57</td>
+                <td>100</td>
+                <td>25</td>
+                <td>70</td>
+                <td>100</td>
+                <td>97</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>99</td>
+                <td style="font-size: 0.85em;">van.gov.tr</td>
+                <td class="score-good">70.4</td>
+                <td>67</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>100</td>
+                <td style="font-size: 0.85em;">mersin.gov.tr</td>
+                <td class="score-good">70.3</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>97</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>101</td>
+                <td style="font-size: 0.85em;">denizli.gov.tr</td>
+                <td class="score-good">70.2</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>96</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>102</td>
+                <td style="font-size: 0.85em;">hatay.gov.tr</td>
+                <td class="score-good">70.1</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>95</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>103</td>
+                <td style="font-size: 0.85em;">usak.gov.tr</td>
+                <td class="score-good">70.1</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>95</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>104</td>
+                <td style="font-size: 0.85em;">bolu.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>105</td>
+                <td style="font-size: 0.85em;">amasya.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>106</td>
+                <td style="font-size: 0.85em;">yalova.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>107</td>
+                <td style="font-size: 0.85em;">ssi.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>40</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>0</td>
+                <td>95</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>108</td>
+                <td style="font-size: 0.85em;">artvin.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>109</td>
+                <td style="font-size: 0.85em;">batman.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>110</td>
+                <td style="font-size: 0.85em;">aydin.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>111</td>
+                <td style="font-size: 0.85em;">nigde.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>94</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>112</td>
+                <td style="font-size: 0.85em;">mardin.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>113</td>
+                <td style="font-size: 0.85em;">izmir.gov.tr</td>
+                <td class="score-good">70.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>114</td>
+                <td style="font-size: 0.85em;">kayseri.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>115</td>
+                <td style="font-size: 0.85em;">antalya.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>116</td>
+                <td style="font-size: 0.85em;">trabzon.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>117</td>
+                <td style="font-size: 0.85em;">kirikkale.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>118</td>
+                <td style="font-size: 0.85em;">eskisehir.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>119</td>
+                <td style="font-size: 0.85em;">kahramanmaras.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>120</td>
+                <td style="font-size: 0.85em;">elazig.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>121</td>
+                <td style="font-size: 0.85em;">agri.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>122</td>
+                <td style="font-size: 0.85em;">tokat.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>123</td>
+                <td style="font-size: 0.85em;">balikesir.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>124</td>
+                <td style="font-size: 0.85em;">mugla.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>125</td>
+                <td style="font-size: 0.85em;">bursa.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>126</td>
+                <td style="font-size: 0.85em;">konya.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>127</td>
+                <td style="font-size: 0.85em;">kutahya.gov.tr</td>
+                <td class="score-good">69.9</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>128</td>
+                <td style="font-size: 0.85em;">mus.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>129</td>
+                <td style="font-size: 0.85em;">adiyaman.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>130</td>
+                <td style="font-size: 0.85em;">kilis.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>131</td>
+                <td style="font-size: 0.85em;">kocaeli.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>132</td>
+                <td style="font-size: 0.85em;">adana.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>133</td>
+                <td style="font-size: 0.85em;">gaziantep.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>134</td>
+                <td style="font-size: 0.85em;">kirklareli.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>135</td>
+                <td style="font-size: 0.85em;">sirnak.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>136</td>
+                <td style="font-size: 0.85em;">malatya.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>92</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>137</td>
+                <td style="font-size: 0.85em;">manisa.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>138</td>
+                <td style="font-size: 0.85em;">canakkale.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>139</td>
+                <td style="font-size: 0.85em;">sakarya.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>140</td>
+                <td style="font-size: 0.85em;">bayburt.gov.tr</td>
+                <td class="score-good">69.8</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>141</td>
+                <td style="font-size: 0.85em;">duzce.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>142</td>
+                <td style="font-size: 0.85em;">tekirdag.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>143</td>
+                <td style="font-size: 0.85em;">kirsehir.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>144</td>
+                <td style="font-size: 0.85em;">siirt.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>145</td>
+                <td style="font-size: 0.85em;">bitlis.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>146</td>
+                <td style="font-size: 0.85em;">karabuk.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>147</td>
+                <td style="font-size: 0.85em;">ordu.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>148</td>
+                <td style="font-size: 0.85em;">edirne.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>149</td>
+                <td style="font-size: 0.85em;">isparta.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>150</td>
+                <td style="font-size: 0.85em;">sinop.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>151</td>
+                <td style="font-size: 0.85em;">samsun.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>152</td>
+                <td style="font-size: 0.85em;">afyonkarahisar.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>153</td>
+                <td style="font-size: 0.85em;">aksaray.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>154</td>
+                <td style="font-size: 0.85em;">kastamonu.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>91</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>155</td>
+                <td style="font-size: 0.85em;">hakkari.gov.tr</td>
+                <td class="score-good">69.7</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>156</td>
+                <td style="font-size: 0.85em;">tunceli.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>157</td>
+                <td style="font-size: 0.85em;">rize.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>158</td>
+                <td style="font-size: 0.85em;">igdir.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>159</td>
+                <td style="font-size: 0.85em;">bingol.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>160</td>
+                <td style="font-size: 0.85em;">zonguldak.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>161</td>
+                <td style="font-size: 0.85em;">ankara.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>162</td>
+                <td style="font-size: 0.85em;">ardahan.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>163</td>
+                <td style="font-size: 0.85em;">gumushane.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>164</td>
+                <td style="font-size: 0.85em;">kars.gov.tr</td>
+                <td class="score-good">69.6</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>165</td>
+                <td style="font-size: 0.85em;">sivas.gov.tr</td>
+                <td class="score-good">69.5</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>89</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>166</td>
+                <td style="font-size: 0.85em;">diyarbakir.gov.tr</td>
+                <td class="score-good">69.5</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>89</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>167</td>
+                <td style="font-size: 0.85em;">sanliurfa.gov.tr</td>
+                <td class="score-good">69.5</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>89</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>168</td>
+                <td style="font-size: 0.85em;">bartin.gov.tr</td>
+                <td class="score-good">69.5</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>89</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>169</td>
+                <td style="font-size: 0.85em;">karaman.gov.tr</td>
+                <td class="score-good">69.5</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>88</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>170</td>
+                <td style="font-size: 0.85em;">bilecik.gov.tr</td>
+                <td class="score-good">69.4</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>88</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>171</td>
+                <td style="font-size: 0.85em;">burdur.gov.tr</td>
+                <td class="score-good">69.3</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>87</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>172</td>
+                <td style="font-size: 0.85em;">erzurum.gov.tr</td>
+                <td class="score-good">69.3</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>87</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>173</td>
+                <td style="font-size: 0.85em;">osmaniye.gov.tr</td>
+                <td class="score-good">69.3</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>87</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>174</td>
+                <td style="font-size: 0.85em;">giresun.gov.tr</td>
+                <td class="score-good">69.2</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>86</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>175</td>
+                <td style="font-size: 0.85em;">nevsehir.gov.tr</td>
+                <td class="score-good">69.1</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>85</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>176</td>
+                <td style="font-size: 0.85em;">corum.gov.tr</td>
+                <td class="score-good">69.1</td>
+                <td>62</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>90</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>177</td>
+                <td style="font-size: 0.85em;">erzincan.gov.tr</td>
+                <td class="score-good">69.0</td>
+                <td>64</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>84</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>178</td>
+                <td style="font-size: 0.85em;">cankiri.gov.tr</td>
+                <td class="score-good">68.7</td>
+                <td>58</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>93</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>179</td>
+                <td style="font-size: 0.85em;">mebbis.meb.gov.tr</td>
+                <td class="score-good">68.7</td>
+                <td>50</td>
+                <td>100</td>
+                <td>25</td>
+                <td>70</td>
+                <td>75</td>
+                <td>69</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>180</td>
+                <td style="font-size: 0.85em;">harran.edu.tr</td>
+                <td class="score-good">68.3</td>
+                <td>67</td>
+                <td>100</td>
+                <td>0</td>
+                <td>60</td>
+                <td>75</td>
+                <td>84</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>181</td>
+                <td style="font-size: 0.85em;">aski.gov.tr</td>
+                <td class="score-good">67.9</td>
+                <td>82</td>
+                <td>65</td>
+                <td>80</td>
+                <td>70</td>
+                <td>100</td>
+                <td>59</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>182</td>
+                <td style="font-size: 0.85em;">yozgat.gov.tr</td>
+                <td class="score-good">67.9</td>
+                <td>58</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>84</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>183</td>
+                <td style="font-size: 0.85em;">turkpatent.gov.tr</td>
+                <td class="score-good">67.7</td>
+                <td>97</td>
+                <td>0</td>
+                <td>100</td>
+                <td>75</td>
+                <td>75</td>
+                <td>46</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>184</td>
+                <td style="font-size: 0.85em;">ankara.edu.tr</td>
+                <td class="score-good">67.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>185</td>
+                <td style="font-size: 0.85em;">tcdd.gov.tr</td>
+                <td class="score-good">67.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>186</td>
+                <td style="font-size: 0.85em;">inonu.edu.tr</td>
+                <td class="score-good">67.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>187</td>
+                <td style="font-size: 0.85em;">msb.gov.tr</td>
+                <td class="score-good">67.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>188</td>
+                <td style="font-size: 0.85em;">istanbul.edu.tr</td>
+                <td class="score-good">67.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>189</td>
+                <td style="font-size: 0.85em;">danistay.gov.tr</td>
+                <td class="score-good">67.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>100</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>190</td>
+                <td style="font-size: 0.85em;">mersin.bel.tr</td>
+                <td class="score-good">66.7</td>
+                <td>16</td>
+                <td>100</td>
+                <td>50</td>
+                <td>70</td>
+                <td>75</td>
+                <td>80</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>191</td>
+                <td style="font-size: 0.85em;">mevzuat.gov.tr</td>
+                <td class="score-good">65.4</td>
+                <td>16</td>
+                <td>93</td>
+                <td>50</td>
+                <td>60</td>
+                <td>100</td>
+                <td>72</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>192</td>
+                <td style="font-size: 0.85em;">enerji.gov.tr</td>
+                <td class="score-good">64.7</td>
+                <td>65</td>
+                <td>100</td>
+                <td>100</td>
+                <td>70</td>
+                <td>0</td>
+                <td>63</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>193</td>
+                <td style="font-size: 0.85em;">erciyes.edu.tr</td>
+                <td class="score-good">64.1</td>
+                <td>49</td>
+                <td>100</td>
+                <td>30</td>
+                <td>70</td>
+                <td>100</td>
+                <td>93</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>194</td>
+                <td style="font-size: 0.85em;">epdk.gov.tr</td>
+                <td class="score-good">63.8</td>
+                <td>100</td>
+                <td>25</td>
+                <td>50</td>
+                <td>85</td>
+                <td>100</td>
+                <td>85</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>195</td>
+                <td style="font-size: 0.85em;">ombudsman.gov.tr</td>
+                <td class="score-good">63.6</td>
+                <td>45</td>
+                <td>100</td>
+                <td>80</td>
+                <td>70</td>
+                <td>50</td>
+                <td>70</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>196</td>
+                <td style="font-size: 0.85em;">antalya.bel.tr</td>
+                <td class="score-good">62.0</td>
+                <td>21</td>
+                <td>75</td>
+                <td>80</td>
+                <td>75</td>
+                <td>100</td>
+                <td>95</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>197</td>
+                <td style="font-size: 0.85em;">jandarma.gov.tr</td>
+                <td class="score-good">60.9</td>
+                <td>17</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>97</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>198</td>
+                <td style="font-size: 0.85em;">invest.gov.tr</td>
+                <td class="score-good">60.0</td>
+                <td>41</td>
+                <td>0</td>
+                <td>100</td>
+                <td>70</td>
+                <td>75</td>
+                <td>89</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>199</td>
+                <td style="font-size: 0.85em;">kahramanmaras.bel.tr</td>
+                <td class="score-medium">59.8</td>
+                <td>4</td>
+                <td>100</td>
+                <td>0</td>
+                <td>100</td>
+                <td>50</td>
+                <td>90</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>200</td>
+                <td style="font-size: 0.85em;">manisa.bel.tr</td>
+                <td class="score-medium">59.7</td>
+                <td>30</td>
+                <td>100</td>
+                <td>0</td>
+                <td>60</td>
+                <td>75</td>
+                <td>72</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>201</td>
+                <td style="font-size: 0.85em;">sakarya.bel.tr</td>
+                <td class="score-medium">59.0</td>
+                <td>89</td>
+                <td>100</td>
+                <td>25</td>
+                <td>50</td>
+                <td>0</td>
+                <td>0</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>202</td>
+                <td style="font-size: 0.85em;">afad.gov.tr</td>
+                <td class="score-medium">59.0</td>
+                <td>8</td>
+                <td>100</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>97</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>203</td>
+                <td style="font-size: 0.85em;">dicle.edu.tr</td>
+                <td class="score-medium">58.5</td>
+                <td>23</td>
+                <td>100</td>
+                <td>55</td>
+                <td>70</td>
+                <td>75</td>
+                <td>76</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>204</td>
+                <td style="font-size: 0.85em;">aydin.bel.tr</td>
+                <td class="score-medium">58.5</td>
+                <td>60</td>
+                <td>33</td>
+                <td>25</td>
+                <td>70</td>
+                <td>75</td>
+                <td>81</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>205</td>
+                <td style="font-size: 0.85em;">spk.gov.tr</td>
+                <td class="score-medium">58.1</td>
+                <td>4</td>
+                <td>100</td>
+                <td>75</td>
+                <td>50</td>
+                <td>0</td>
+                <td>86</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>206</td>
+                <td style="font-size: 0.85em;">sanayi.gov.tr</td>
+                <td class="score-medium">57.5</td>
+                <td>100</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>100</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>207</td>
+                <td style="font-size: 0.85em;">ktb.gov.tr</td>
+                <td class="score-medium">57.4</td>
+                <td>79</td>
+                <td>0</td>
+                <td>100</td>
+                <td>60</td>
+                <td>0</td>
+                <td>76</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>208</td>
+                <td style="font-size: 0.85em;">tbmm.gov.tr</td>
+                <td class="score-medium">57.0</td>
+                <td>15</td>
+                <td>50</td>
+                <td>50</td>
+                <td>50</td>
+                <td>100</td>
+                <td>91</td>
+                <td>100</td>
+            </tr>
+            <tr>
+                <td>209</td>
+                <td style="font-size: 0.85em;">atauni.edu.tr</td>
+                <td class="score-medium">56.5</td>
+                <td>4</td>
+                <td>100</td>
+                <td>25</td>
+                <td>90</td>
+                <td>100</td>
+                <td>84</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>210</td>
+                <td style="font-size: 0.85em;">rekabet.gov.tr</td>
+                <td class="score-medium">54.9</td>
+                <td>40</td>
+                <td>43</td>
+                <td>75</td>
+                <td>70</td>
+                <td>75</td>
+                <td>91</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>211</td>
+                <td style="font-size: 0.85em;">hacettepe.edu.tr</td>
+                <td class="score-medium">53.5</td>
+                <td>0</td>
+                <td>100</td>
+                <td>50</td>
+                <td>50</td>
+                <td>100</td>
+                <td>85</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>212</td>
+                <td style="font-size: 0.85em;">denizli.bel.tr</td>
+                <td class="score-medium">51.8</td>
+                <td>14</td>
+                <td>100</td>
+                <td>25</td>
+                <td>50</td>
+                <td>100</td>
+                <td>78</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>213</td>
+                <td style="font-size: 0.85em;">ege.edu.tr</td>
+                <td class="score-medium">51.2</td>
+                <td>82</td>
+                <td>0</td>
+                <td>60</td>
+                <td>60</td>
+                <td>75</td>
+                <td>92</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>214</td>
+                <td style="font-size: 0.85em;">mgm.gov.tr</td>
+                <td class="score-medium">51.2</td>
+                <td>51</td>
+                <td>50</td>
+                <td>80</td>
+                <td>70</td>
+                <td>0</td>
+                <td>84</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>215</td>
+                <td style="font-size: 0.85em;">diyanet.gov.tr</td>
+                <td class="score-medium">50.7</td>
+                <td>34</td>
+                <td>50</td>
+                <td>75</td>
+                <td>70</td>
+                <td>50</td>
+                <td>71</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>216</td>
+                <td style="font-size: 0.85em;">tccb.gov.tr</td>
+                <td class="score-medium">46.5</td>
+                <td>30</td>
+                <td>100</td>
+                <td>0</td>
+                <td>85</td>
+                <td>0</td>
+                <td>78</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>217</td>
+                <td style="font-size: 0.85em;">egm.gov.tr</td>
+                <td class="score-medium">46.3</td>
+                <td>4</td>
+                <td>40</td>
+                <td>25</td>
+                <td>60</td>
+                <td>100</td>
+                <td>98</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>218</td>
+                <td style="font-size: 0.85em;">eba.gov.tr</td>
+                <td class="score-poor">37.5</td>
+                <td>0</td>
+                <td>100</td>
+                <td>0</td>
+                <td>50</td>
+                <td>0</td>
+                <td>0</td>
+                <td>100</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,330 @@
+"""
+.gov.tr Web Erişilebilirlik Analiz Sistemi
+Ana modül - Tüm işlemleri koordine eder
+"""
+
+import asyncio
+import json
+import os
+import sys
+from datetime import datetime
+
+# Proje kök dizini
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+OUTPUT_DIR = os.path.join(PROJECT_ROOT, "output")
+
+# Dizinleri oluştur
+os.makedirs(DATA_DIR, exist_ok=True)
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# Bilinen popüler .gov.tr siteleri - başlangıç listesi
+KNOWN_GOV_TR_SITES = [
+    # Ana Bakanlıklar
+    "turkiye.gov.tr",
+    "icisleri.gov.tr",
+    "adalet.gov.tr",
+    "saglik.gov.tr",
+    "meb.gov.tr",
+    "ticaret.gov.tr",
+    "sanayi.gov.tr",
+    "csb.gov.tr",
+    "ktb.gov.tr",
+    "uab.gov.tr",
+    "msb.gov.tr",
+    "tarimorman.gov.tr",
+    "ailevecalisma.gov.tr",
+    "mfa.gov.tr",
+    "hazine.gov.tr",
+    "enerji.gov.tr",
+    
+    # Büyükşehir Belediyeleri
+    "ankara.bel.tr",
+    "ibb.gov.tr",
+    "izmir.bel.tr",
+    "bursa.bel.tr",
+    "antalya.bel.tr",
+    "adana.bel.tr",
+    "konya.bel.tr",
+    "gaziantep.bel.tr",
+    "mersin.bel.tr",
+    "kocaeli.bel.tr",
+    "diyarbakir.bel.tr",
+    "eskisehir.bel.tr",
+    "samsun.bel.tr",
+    "denizli.bel.tr",
+    "sakarya.bel.tr",
+    "kayseri.bel.tr",
+    "trabzon.bel.tr",
+    "manisa.bel.tr",
+    "balikesir.bel.tr",
+    "malatya.bel.tr",
+    "erzurum.bel.tr",
+    "van.bel.tr",
+    "sanliurfa.bel.tr",
+    "kahramanmaras.bel.tr",
+    "aydin.bel.tr",
+    "mugla.bel.tr",
+    "tekirdag.bel.tr",
+    "mardin.bel.tr",
+    "hatay.bel.tr",
+    "ordu.bel.tr",
+    
+    # Önemli Kurumlar
+    "tbb.gov.tr",
+    "btk.gov.tr",
+    "tuik.gov.tr",
+    "sgk.gov.tr",
+    "tcmb.gov.tr",
+    "tsk.gov.tr",
+    "emniyet.gov.tr",
+    "jandarma.gov.tr",
+    "yok.gov.tr",
+    "osym.gov.tr",
+    "tdk.gov.tr",
+    "tubitak.gov.tr",
+    "tuba.gov.tr",
+    "diyanet.gov.tr",
+    "mgm.gov.tr",
+    "afad.gov.tr",
+    "kizilay.org.tr",
+    "epdk.gov.tr",
+    "rekabet.gov.tr",
+    "bddk.gov.tr",
+    "spk.gov.tr",
+    "kvkk.gov.tr",
+    "rtuk.gov.tr",
+    "kgm.gov.tr",
+    "tcdd.gov.tr",
+    "dhmi.gov.tr",
+    "ptt.gov.tr",
+    "teias.gov.tr",
+    "tedas.gov.tr",
+    "euas.gov.tr",
+    "botas.gov.tr",
+    "iski.gov.tr",
+    "aski.gov.tr",
+    "egi.gov.tr",
+    "izsu.gov.tr",
+    "buski.gov.tr",
+    "meski.gov.tr",
+    
+    # Valilkler
+    "ankara.gov.tr",
+    "istanbul.gov.tr",
+    "izmir.gov.tr",
+    "bursa.gov.tr",
+    "antalya.gov.tr",
+    "adana.gov.tr",
+    "konya.gov.tr",
+    "gaziantep.gov.tr",
+    "mersin.gov.tr",
+    "kocaeli.gov.tr",
+    "diyarbakir.gov.tr",
+    "eskisehir.gov.tr",
+    "samsun.gov.tr",
+    "denizli.gov.tr",
+    "sakarya.gov.tr",
+    "kayseri.gov.tr",
+    "trabzon.gov.tr",
+    "manisa.gov.tr",
+    "balikesir.gov.tr",
+    "malatya.gov.tr",
+    "erzurum.gov.tr",
+    "van.gov.tr",
+    "sanliurfa.gov.tr",
+    "kahramanmaras.gov.tr",
+    "aydin.gov.tr",
+    "mugla.gov.tr",
+    "tekirdag.gov.tr",
+    "mardin.gov.tr",
+    "hatay.gov.tr",
+    "ordu.gov.tr",
+    "afyonkarahisar.gov.tr",
+    "aksaray.gov.tr",
+    "amasya.gov.tr",
+    "artvin.gov.tr",
+    "bartin.gov.tr",
+    "batman.gov.tr",
+    "bayburt.gov.tr",
+    "bilecik.gov.tr",
+    "bingol.gov.tr",
+    "bitlis.gov.tr",
+    "bolu.gov.tr",
+    "burdur.gov.tr",
+    "cankiri.gov.tr",
+    "corum.gov.tr",
+    "duzce.gov.tr",
+    "edirne.gov.tr",
+    "elazig.gov.tr",
+    "erzincan.gov.tr",
+    "giresun.gov.tr",
+    "gumushane.gov.tr",
+    "hakkari.gov.tr",
+    "igdir.gov.tr",
+    "isparta.gov.tr",
+    "karabuk.gov.tr",
+    "karaman.gov.tr",
+    "kars.gov.tr",
+    "kastamonu.gov.tr",
+    "kilis.gov.tr",
+    "kirikkale.gov.tr",
+    "kirklareli.gov.tr",
+    "kirsehir.gov.tr",
+    "kutahya.gov.tr",
+    "mus.gov.tr",
+    "nevsehir.gov.tr",
+    "nigde.gov.tr",
+    "osmaniye.gov.tr",
+    "rize.gov.tr",
+    "siirt.gov.tr",
+    "sinop.gov.tr",
+    "sirnak.gov.tr",
+    "sivas.gov.tr",
+    "tokat.gov.tr",
+    "tunceli.gov.tr",
+    "usak.gov.tr",
+    "yalova.gov.tr",
+    "yozgat.gov.tr",
+    "zonguldak.gov.tr",
+    "adiyaman.gov.tr",
+    "agri.gov.tr",
+    "ardahan.gov.tr",
+    "canakkale.gov.tr",
+    "elazig.gov.tr",
+    "tekirdag.gov.tr",
+    
+    # Üniversiteler (Devlet)
+    "ankara.edu.tr",
+    "hacettepe.edu.tr",
+    "metu.edu.tr",
+    "gazi.edu.tr",
+    "boun.edu.tr",
+    "itu.edu.tr",
+    "istanbul.edu.tr",
+    "marmara.edu.tr",
+    "yildiz.edu.tr",
+    "ege.edu.tr",
+    "deu.edu.tr",
+    "uludag.edu.tr",
+    "akdeniz.edu.tr",
+    "cu.edu.tr",
+    "erciyes.edu.tr",
+    "selcuk.edu.tr",
+    "atauni.edu.tr",
+    "ktu.edu.tr",
+    "omu.edu.tr",
+    "sdu.edu.tr",
+    "pau.edu.tr",
+    "sakarya.edu.tr",
+    "kocaeli.edu.tr",
+    "firat.edu.tr",
+    "inonu.edu.tr",
+    "dicle.edu.tr",
+    "yyu.edu.tr",
+    "harran.edu.tr",
+    "gantep.edu.tr",
+    "mersin.edu.tr",
+    "anadolu.edu.tr",
+    "ogu.edu.tr",
+    "comu.edu.tr",
+    "balikesir.edu.tr",
+    "trakya.edu.tr",
+    
+    # Diğer Önemli Kurumlar
+    "nvi.gov.tr",
+    "gib.gov.tr",
+    "tapu.gov.tr",
+    "tkgm.gov.tr",
+    "egm.gov.tr",
+    "cte.gov.tr",
+    "tse.gov.tr",
+    "kosgeb.gov.tr",
+    "turmob.gov.tr",
+    "imo.org.tr",
+    "tmmob.org.tr",
+    "tobb.org.tr",
+    "tursab.org.tr",
+    "shgm.gov.tr",
+    "karayollari.gov.tr",
+    "ulakbim.gov.tr",
+    "bilgem.tubitak.gov.tr",
+    "aselsan.com.tr",
+    "havelsan.com.tr",
+    "roketsan.com.tr",
+    "tai.com.tr",
+    "thy.com",
+    "turkishairlines.com",
+    
+    # Sağlık
+    "thsk.gov.tr",
+    "titck.gov.tr",
+    "shgm.saglik.gov.tr",
+    "dosyasb.saglik.gov.tr",
+    "khgm.saglik.gov.tr",
+    "hsgm.saglik.gov.tr",
+    
+    # Eğitim
+    "eba.gov.tr",
+    "e-okul.gov.tr",
+    "mebbis.meb.gov.tr",
+    
+    # Ekonomi
+    "invest.gov.tr",
+    "trade.gov.tr",
+    "tesk.org.tr",
+    "tisk.org.tr",
+    "disk.org.tr",
+    "turkis.org.tr",
+    "hak-is.org.tr",
+    
+    # Diğer .gov.tr siteleri
+    "resmigazete.gov.tr",
+    "mevzuat.gov.tr",
+    "kamu.gov.tr",
+    "kamunet.gov.tr",
+    "turkpatent.gov.tr",
+    "ssi.gov.tr",
+    "kalkinma.gov.tr",
+    "sbb.gov.tr",
+    "strateji.gov.tr",
+    "cb.gov.tr",
+    "tccb.gov.tr",
+    "tbmm.gov.tr",
+    "anayasa.gov.tr",
+    "sayistay.gov.tr",
+    "danistay.gov.tr",
+    "yargitay.gov.tr",
+    "hsyk.gov.tr",
+    "ombudsman.gov.tr",
+    "tihek.gov.tr",
+    "bik.gov.tr",
+    "basbakanlik.gov.tr",
+    "byegm.gov.tr",
+    "aa.com.tr",
+    "trt.net.tr",
+    "trtworld.com",
+]
+
+def get_domain_list():
+    """Bilinen .gov.tr sitelerinin listesini döndür"""
+    # Sadece .gov.tr ve .bel.tr uzantılı olanları filtrele
+    gov_sites = []
+    for site in KNOWN_GOV_TR_SITES:
+        if site.endswith('.gov.tr') or site.endswith('.bel.tr') or site.endswith('.edu.tr'):
+            gov_sites.append(site)
+    
+    # Tekrarları kaldır
+    gov_sites = list(set(gov_sites))
+    return sorted(gov_sites)
+
+if __name__ == "__main__":
+    domains = get_domain_list()
+    print(f"Toplam {len(domains)} .gov.tr sitesi bulundu")
+    
+    # JSON'a kaydet
+    output_file = os.path.join(DATA_DIR, "domains.json")
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump({"domains": domains, "count": len(domains), "timestamp": datetime.now().isoformat()}, f, ensure_ascii=False, indent=2)
+    
+    print(f"Domain listesi kaydedildi: {output_file}")
